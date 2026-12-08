@@ -2,6 +2,7 @@ import React, { createContext, useCallback, useContext, useEffect, useMemo, useS
 import { CartItem, HomepageSection, Product, ProductVariant, StorefrontData } from '../types.ts';
 import { trackEvent } from '../lib/tracker.ts';
 import { trackMetaEvent } from '../lib/metaPixel.ts';
+import { apiUrl } from '../lib/api.ts';
 
 interface StoreContextValue {
   storefront: StorefrontData | null;
@@ -72,7 +73,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
 
   const refreshStorefront = useCallback(async () => {
     try {
-      const res = await fetch('/api/storefront');
+      const res = await fetch(apiUrl('/api/storefront'));
       if (!res.ok) throw new Error('Failed to load storefront data.');
       const data = (await res.json()) as StorefrontData;
       setStorefront(data);

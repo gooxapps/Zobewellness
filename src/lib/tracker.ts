@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { apiUrl } from './api.ts';
 
 const VISITOR_KEY = 'zobo_visitor_uid';
 
@@ -28,7 +29,7 @@ export function trackEvent(params: {
       referrer: document.referrer || '',
       clientVisitorId: getClientVisitorId(),
     });
-    fetch('/api/track', {
+    fetch(apiUrl('/api/track'), {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: payload,

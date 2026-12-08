@@ -3,6 +3,7 @@ import { Mail, MessageCircle, Globe, ShieldCheck, Send } from 'lucide-react';
 import { useStore } from '../context/StoreContext.tsx';
 import { Link } from '../lib/router.tsx';
 import { ImageWithFallback } from './ImageWithFallback.tsx';
+import { apiUrl } from '../lib/api.ts';
 
 export function Footer() {
   const { storefront, getSection, isSectionEnabled, showToast } = useStore();
@@ -20,7 +21,7 @@ export function Footer() {
     }
     setSubscribing(true);
     try {
-      const res = await fetch('/api/newsletter', {
+      const res = await fetch(apiUrl('/api/newsletter'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email: trimmed }),

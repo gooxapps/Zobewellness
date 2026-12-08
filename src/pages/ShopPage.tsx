@@ -4,6 +4,7 @@ import { Product } from '../types.ts';
 import { useStore } from '../context/StoreContext.tsx';
 import { Link, useRouter } from '../lib/router.tsx';
 import { ProductCard } from '../components/ProductCard.tsx';
+import { apiUrl } from '../lib/api.ts';
 
 export function ShopPage() {
   const { storefront } = useStore();
@@ -31,7 +32,7 @@ export function ShopPage() {
     if (selectedCategory !== 'all') qs.set('category', selectedCategory);
     if (searchQuery.trim()) qs.set('search', searchQuery.trim());
 
-    fetch(`/api/products?${qs.toString()}`)
+    fetch(apiUrl(`/api/products?${qs.toString()}`))
       .then((r) => r.json())
       .then((data) => {
         if (active) setProducts(data.products || []);

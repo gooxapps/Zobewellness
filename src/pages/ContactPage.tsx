@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Mail, MessageCircle, Globe, Send, CheckCircle2, AlertCircle } from 'lucide-react';
 import { useStore } from '../context/StoreContext.tsx';
+import { apiUrl } from '../lib/api.ts';
 
 export function ContactPage() {
   const { storefront } = useStore();
@@ -24,7 +25,7 @@ export function ContactPage() {
     setError(null);
     setSubmitting(true);
     try {
-      const res = await fetch('/api/contact', {
+      const res = await fetch(apiUrl('/api/contact'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ name, email, phone, subject, message }),

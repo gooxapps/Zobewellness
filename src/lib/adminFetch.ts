@@ -1,3 +1,5 @@
+import { apiUrl } from './api.ts';
+
 const TOKEN_KEY = 'zobo_admin_jwt';
 let memoryToken: string | null = null;
 
@@ -38,7 +40,7 @@ export async function adminFetch(input: string, init: RequestInit = {}): Promise
   if (token && !headers.has('Authorization')) {
     headers.set('Authorization', `Bearer ${token}`);
   }
-  return fetch(input, {
+  return fetch(apiUrl(input), {
     ...init,
     headers,
     credentials: 'include',

@@ -3,6 +3,7 @@ import { Minus, Plus, Trash2, X, MessageCircle, CheckCircle2, AlertCircle } from
 import { useStore } from '../context/StoreContext.tsx';
 import { trackMetaEvent } from '../lib/metaPixel.ts';
 import { ImageWithFallback } from './ImageWithFallback.tsx';
+import { apiUrl } from '../lib/api.ts';
 
 export function CartDrawer() {
   const {
@@ -84,7 +85,7 @@ export function CartDrawer() {
       value: subtotal > 0 ? Number(subtotal.toFixed(2)) : undefined,
     });
     try {
-      const res = await fetch('/api/orders', {
+      const res = await fetch(apiUrl('/api/orders'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

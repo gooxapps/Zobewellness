@@ -4,6 +4,7 @@ import { Link, useRouter } from '../../lib/router.tsx';
 import { setAdminToken } from '../../lib/adminFetch.ts';
 import { useStore } from '../../context/StoreContext.tsx';
 import { ImageWithFallback } from '../../components/ImageWithFallback.tsx';
+import { apiUrl } from '../../lib/api.ts';
 
 export function AdminLoginPage({ onLoginSuccess }: { onLoginSuccess: () => void }) {
   const { storefront } = useStore();
@@ -20,7 +21,7 @@ export function AdminLoginPage({ onLoginSuccess }: { onLoginSuccess: () => void 
     setError(null);
     setLoading(true);
     try {
-      const res = await fetch('/api/admin/login', {
+      const res = await fetch(apiUrl('/api/admin/login'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         credentials: 'include',

@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Building2, MapPin, Package, Phone, Send, CheckCircle2, AlertCircle } from 'lucide-react';
 import { useStore } from '../context/StoreContext.tsx';
 import { trackMetaEvent } from '../lib/metaPixel.ts';
+import { apiUrl } from '../lib/api.ts';
 
 export function BulkQuoteForm({ compact = false }: { compact?: boolean }) {
   const { storefront } = useStore();
@@ -35,7 +36,7 @@ export function BulkQuoteForm({ compact = false }: { compact?: boolean }) {
     setError(null);
     setSubmitting(true);
     try {
-      const res = await fetch('/api/bulk-quotes', {
+      const res = await fetch(apiUrl('/api/bulk-quotes'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

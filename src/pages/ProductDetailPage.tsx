@@ -6,6 +6,7 @@ import { Link } from '../lib/router.tsx';
 import { trackEvent } from '../lib/tracker.ts';
 import { trackMetaEvent } from '../lib/metaPixel.ts';
 import { ImageWithFallback } from '../components/ImageWithFallback.tsx';
+import { apiUrl } from '../lib/api.ts';
 
 export function ProductDetailPage({ slug }: { slug: string }) {
   const { storefront, currency, formatMoney, getEffectivePrice, addToCart, setCartOpen } = useStore();
@@ -18,7 +19,7 @@ export function ProductDetailPage({ slug }: { slug: string }) {
   useEffect(() => {
     let active = true;
     setLoading(true);
-    fetch(`/api/products/${encodeURIComponent(slug)}`)
+    fetch(apiUrl(`/api/products/${encodeURIComponent(slug)}`))
       .then((r) => (r.ok ? r.json() : Promise.reject(new Error('Not found'))))
       .then((data) => {
         if (!active) return;

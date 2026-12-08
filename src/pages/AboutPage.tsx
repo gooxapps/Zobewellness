@@ -3,12 +3,13 @@ import { Check, ArrowRight } from 'lucide-react';
 import { WebsitePage } from '../types.ts';
 import { Link } from '../lib/router.tsx';
 import { ImageWithFallback } from '../components/ImageWithFallback.tsx';
+import { apiUrl } from '../lib/api.ts';
 
 export function AboutPage() {
   const [page, setPage] = useState<WebsitePage | null>(null);
 
   useEffect(() => {
-    fetch('/api/pages/about')
+    fetch(apiUrl('/api/pages/about'))
       .then((r) => (r.ok ? r.json() : null))
       .then((data) => {
         if (data?.page) {

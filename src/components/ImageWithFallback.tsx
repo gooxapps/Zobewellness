@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Leaf } from 'lucide-react';
+import { resolveMediaUrl } from '../lib/api.ts';
 
 export function ImageWithFallback({
   src,
@@ -14,7 +15,9 @@ export function ImageWithFallback({
 }) {
   const [failed, setFailed] = useState(false);
 
-  if (!src || failed) {
+  const resolvedSrc = resolveMediaUrl(src);
+
+  if (!resolvedSrc || failed) {
     return (
       <div
         className={`flex flex-col items-center justify-center bg-[#F4EFE6] text-[#640B1A] p-4 text-center ${className}`}
@@ -29,7 +32,7 @@ export function ImageWithFallback({
 
   return (
     <img
-      src={src}
+      src={resolvedSrc}
       alt={alt}
       loading="lazy"
       referrerPolicy="no-referrer"
