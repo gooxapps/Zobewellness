@@ -999,15 +999,16 @@ async function seedInitialData(client: DbClient): Promise<void> {
     const sections = [
       ['announcement_bar', 'Announcement Bar', 'Premium Grade A Hibiscus & Botanical Products for Wellness and Vitality', 'Delivery Available: UK, USA & Canada', '', '', '', '', '', JSON.stringify({ badge1: '100% Natural', badge2: 'Carefully Cleaned', badge3: 'Direct WhatsApp Support' }), 1],
       ['hero', 'Hero Section', 'Premium Grade A Hibiscus Leaves & Botanical Ingredients', 'Nature’s Goodness, Your Wellness', 'Zobowellness supplies already-cleaned Grade A hibiscus leaves in bulk alongside pure herbs, botanical leaves, flowers, berries, seeds, and powders for wholesalers, resellers, caterers, drink entrepreneurs, African stores, and families.', 'Shop Products', 'Request Bulk Quote', '/assets/botanical/hero-hibiscus.jpg', '', JSON.stringify({ highlights: ['100% Natural', 'Carefully Cleaned', 'Bulk Supply Available'] }), 2],
-      ['categories', 'Product Categories', 'Our Product Categories', 'Explore cleaned hibiscus calyces, whole leaves, botanical flowers, seeds, and milled powders.', '', 'View All Products', '', '', '', '{}', 3],
-      ['featured_products', 'Featured Products', 'Featured Botanical Supply', 'Select packaging sizes tailored for household preparation, retail shelves, and commercial beverage production.', '', 'Browse Full Catalogue', '', '', '', '{}', 4],
-      ['promo_banner', 'Promotional Banner', 'Commercial & Wholesale Hibiscus Supply (1,000kg+)', 'Dedicated container and pallet-scale quotes for beverage manufacturers, African grocery distributors, and hospitality caterers.', '', 'Request Wholesale Quote', '', '', '', '{}', 5],
-      ['about', 'About Zobowellness Section', 'About Zobowellness', 'Cleaned Grade A Botanicals Without Compromise', 'We supply premium, already-cleaned Grade A hibiscus leaves and a carefully curated catalogue of herbs, botanical leaves, flowers, berries, seeds, and powders. Our products are trusted by wholesalers, resellers, caterers, drink entrepreneurs, African stores, and families across Canada, the UK, and the USA.', 'Learn More', '', '/assets/botanical/about-infusion.jpg', '', JSON.stringify({ audience: ['Wholesalers & Distributors', 'Resellers & African Stores', 'Drink Entrepreneurs & Caterers', 'Families & Home Brewers'] }), 6],
-      ['testimonials', 'Customer Testimonials', 'Verified WhatsApp Customer Reviews', 'Unedited feedback directly from customers who have received and brewed our cleaned Grade A hibiscus leaves.', '', 'View All Reviews', '', '', '', '{}', 7],
-      ['bulk_quote', 'Bulk Quotation Section', 'Bulk Orders (1,000kg and Above)', 'Request a tailored wholesale quotation directly from our supply desk.', 'For commercial orders starting at 1,000kg and above, submit your company details and required tonnage below. Enquiries are sent directly to zobowellness2025@gmail.com and logged for immediate follow-up.', 'Send Enquiry', '', '', '', '{}', 8],
-      ['delivery_info', 'Delivery Information Section', 'Delivery Information & Regions', 'Transparent regional dispatch for Canada, the United Kingdom, and the United States.', 'Select your delivery destination at checkout to review configured shipping fees or confirm courier charges directly via WhatsApp.', 'View Delivery Details', '', '', '', '{}', 9],
-      ['contact', 'Contact Section', 'Direct Botanical Supply Desk', 'Reach Zobowellness directly on WhatsApp or by email for product enquiries, packaging options, and order tracking.', '', 'Chat on WhatsApp', '', '', '', '{}', 10],
-      ['footer', 'Footer', 'Zobowellness', 'Choose Zobowellness... Choose Wellness', 'Supplying cleaned Grade A hibiscus leaves and botanical ingredients across Canada, the UK, and the USA.', '', '', '', '', '{}', 11],
+      ['xmas_promo', 'Festive Christmas Promo Card', 'Merry Christmas & Happy Holidays from Zobowellness', 'Holiday Botanical Special · Grade A Hibiscus & Spices', 'Celebrate the season with freshly cleaned, vibrant Grade A hibiscus leaves, cloves, ginger, and natural wellness teas. Perfect for holiday zobo, family gatherings, gifting, and festive catering across Canada, the UK, and the USA.', 'Shop Holiday Botanicals', 'Order on WhatsApp', '/assets/botanical/about-infusion.jpg', '', JSON.stringify({ badge: 'Season’s Greetings', highlights: ['Already-Cleaned Grade A Zobo Leaves', 'Spiced Cloves, Ginger & Natural Botanicals', 'Fast Dispatch across Canada, UK & USA'] }), 3],
+      ['categories', 'Product Categories', 'Our Product Categories', 'Explore cleaned hibiscus calyces, whole leaves, botanical flowers, seeds, and milled powders.', '', 'View All Products', '', '', '', '{}', 4],
+      ['featured_products', 'Featured Products', 'Featured Botanical Supply', 'Select packaging sizes tailored for household preparation, retail shelves, and commercial beverage production.', '', 'Browse Full Catalogue', '', '', '', '{}', 5],
+      ['promo_banner', 'Promotional Banner', 'Commercial & Wholesale Hibiscus Supply (1,000kg+)', 'Dedicated container and pallet-scale quotes for beverage manufacturers, African grocery distributors, and hospitality caterers.', '', 'Request Wholesale Quote', '', '', '', '{}', 6],
+      ['about', 'About Zobowellness Section', 'About Zobowellness', 'Cleaned Grade A Botanicals Without Compromise', 'We supply premium, already-cleaned Grade A hibiscus leaves and a carefully curated catalogue of herbs, botanical leaves, flowers, berries, seeds, and powders. Our products are trusted by wholesalers, resellers, caterers, drink entrepreneurs, African stores, and families across Canada, the UK, and the USA.', 'Learn More', '', '/assets/botanical/about-infusion.jpg', '', JSON.stringify({ audience: ['Wholesalers & Distributors', 'Resellers & African Stores', 'Drink Entrepreneurs & Caterers', 'Families & Home Brewers'] }), 7],
+      ['testimonials', 'Customer Testimonials', 'Verified WhatsApp Customer Reviews', 'Unedited feedback directly from customers who have received and brewed our cleaned Grade A hibiscus leaves.', '', 'View All Reviews', '', '', '', '{}', 8],
+      ['bulk_quote', 'Bulk Quotation Section', 'Bulk Orders (1,000kg and Above)', 'Request a tailored wholesale quotation directly from our supply desk.', 'For commercial orders starting at 1,000kg and above, submit your company details and required tonnage below. Enquiries are sent directly to zobowellness2025@gmail.com and logged for immediate follow-up.', 'Send Enquiry', '', '', '', '{}', 9],
+      ['delivery_info', 'Delivery Information Section', 'Delivery Information & Regions', 'Transparent regional dispatch for Canada, the United Kingdom, and the United States.', 'Select your delivery destination at checkout to review configured shipping fees or confirm courier charges directly via WhatsApp.', 'View Delivery Details', '', '', '', '{}', 10],
+      ['contact', 'Contact Section', 'Direct Botanical Supply Desk', 'Reach Zobowellness directly on WhatsApp or by email for product enquiries, packaging options, and order tracking.', '', 'Chat on WhatsApp', '', '', '', '{}', 11],
+      ['footer', 'Footer', 'Zobowellness', 'Choose Zobowellness... Choose Wellness', 'Supplying cleaned Grade A hibiscus leaves and botanical ingredients across Canada, the UK, and the USA.', '', '', '', '', '{}', 12],
     ];
     for (const s of sections) {
       await client.run(
@@ -1016,6 +1017,39 @@ async function seedInitialData(client: DbClient): Promise<void> {
           cta_primary_label, cta_secondary_label, image_url, secondary_image_url, extra_json, is_enabled, sort_order
         ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, ?)`,
         s
+      );
+    }
+  } else {
+    const existingXmas = await client.get<{ id: number }>(
+      'SELECT id FROM homepage_sections WHERE section_key = ?',
+      ['xmas_promo']
+    );
+    if (!existingXmas) {
+      await client.run(
+        `INSERT INTO homepage_sections (
+          section_key, label, title, subtitle, body,
+          cta_primary_label, cta_secondary_label, image_url, secondary_image_url, extra_json, is_enabled, sort_order
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, ?)`,
+        [
+          'xmas_promo',
+          'Festive Christmas Promo Card',
+          'Merry Christmas & Happy Holidays from Zobowellness',
+          'Holiday Botanical Special · Grade A Hibiscus & Spices',
+          'Celebrate the season with freshly cleaned, vibrant Grade A hibiscus leaves, cloves, ginger, and natural wellness teas. Perfect for holiday zobo, family gatherings, gifting, and festive catering across Canada, the UK, and the USA.',
+          'Shop Holiday Botanicals',
+          'Order on WhatsApp',
+          '/assets/botanical/about-infusion.jpg',
+          '',
+          JSON.stringify({
+            badge: 'Season’s Greetings',
+            highlights: [
+              'Already-Cleaned Grade A Zobo Leaves',
+              'Spiced Cloves, Ginger & Natural Botanicals',
+              'Fast Dispatch across Canada, UK & USA',
+            ],
+          }),
+          3,
+        ]
       );
     }
   }

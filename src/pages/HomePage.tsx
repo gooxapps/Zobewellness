@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowRight, Check, MessageCircle, Mail, Truck, ShieldCheck, ZoomIn, X } from 'lucide-react';
+import { ArrowRight, Check, MessageCircle, Mail, Truck, ShieldCheck, ZoomIn, X, Gift, Sparkles, Snowflake } from 'lucide-react';
 import { useStore } from '../context/StoreContext.tsx';
 import { Link } from '../lib/router.tsx';
 import { ProductCard } from '../components/ProductCard.tsx';
@@ -16,6 +16,7 @@ export function HomePage() {
 
   const settings = storefront.settings;
   const hero = getSection('hero');
+  const xmasPromo = getSection('xmas_promo');
   const categoriesSec = getSection('categories');
   const featuredSec = getSection('featured_products');
   const promoSec = getSection('promo_banner');
@@ -28,6 +29,14 @@ export function HomePage() {
   const heroExtra = (() => {
     try {
       return JSON.parse(hero?.extra_json || '{}');
+    } catch {
+      return {};
+    }
+  })();
+
+  const xmasExtra = (() => {
+    try {
+      return JSON.parse(xmasPromo?.extra_json || '{}');
     } catch {
       return {};
     }
@@ -107,6 +116,107 @@ export function HomePage() {
                     <p className="text-xs text-[#F4EFE6] mt-0.5">
                       Available in 1kg to 100kg packs, or 1,000kg+ wholesale quote.
                     </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* 1B. MERRY CHRISTMAS PROMO CARD */}
+      {isSectionEnabled('xmas_promo') && xmasPromo && (
+        <section data-track-section="xmas_promo" className="pt-10 lg:pt-12 bg-[#FBF8F3]">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#640B1A] via-[#4D0915] to-[#1E4620] text-white border border-[#DFC48C]/40 shadow-xl">
+              {/* Subtle festive decorative accents */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -top-16 -right-16 w-64 h-64 rounded-full bg-[#DFC48C]/10 blur-2xl"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -bottom-20 -left-12 w-56 h-56 rounded-full bg-[#2B5B2C]/35 blur-2xl"
+              />
+              <Snowflake
+                aria-hidden="true"
+                className="pointer-events-none absolute top-4 right-5 w-7 h-7 text-[#DFC48C]/25"
+              />
+
+              <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center p-6 sm:p-8 lg:p-10">
+                <div className="lg:col-span-7 space-y-4">
+                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-white/10 border border-[#DFC48C]/35 text-[#F3E2B8] text-xs font-semibold tracking-wide uppercase">
+                    <Sparkles className="w-3.5 h-3.5 text-[#DFC48C]" />
+                    <span>{xmasPromo.subtitle || 'Holiday Botanical Special · Grade A Hibiscus & Spices'}</span>
+                  </div>
+
+                  <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold leading-tight text-white">
+                    {xmasPromo.title || 'Merry Christmas & Happy Holidays from Zobowellness'}
+                  </h2>
+
+                  <p className="text-sm sm:text-base text-[#F4EFE6]/90 leading-relaxed max-w-2xl">
+                    {xmasPromo.body ||
+                      'Celebrate the season with freshly cleaned Grade A hibiscus leaves, cloves, ginger, and natural wellness teas for family gatherings, gifting, and holiday catering.'}
+                  </p>
+
+                  {Array.isArray(xmasExtra.highlights) && xmasExtra.highlights.length > 0 && (
+                    <ul className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1">
+                      {xmasExtra.highlights.map((hl: string, idx: number) => (
+                        <li
+                          key={idx}
+                          className="flex items-start gap-2 rounded-lg bg-black/20 border border-white/10 px-3 py-2 text-xs text-[#F4EFE6]"
+                        >
+                          <Check className="w-3.5 h-3.5 text-[#DFC48C] shrink-0 mt-0.5" />
+                          <span>{hl}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+
+                  <div className="flex flex-wrap items-center gap-3 pt-2">
+                    <Link
+                      to="/shop"
+                      className="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-[#DFC48C] text-[#1E1916] font-semibold text-sm hover:bg-[#EAD4A5] transition-colors shadow-sm"
+                    >
+                      <Gift className="w-4 h-4" />
+                      <span>{xmasPromo.cta_primary_label || 'Shop Holiday Botanicals'}</span>
+                      <ArrowRight className="w-4 h-4" />
+                    </Link>
+                    <a
+                      href={`https://wa.me/${whatsappClean}?text=${encodeURIComponent(
+                        `Merry Christmas ${settings.business_name || 'Zobowellness'}! I would like to place a holiday botanical order.`
+                      )}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-[#2B5B2C] text-white border border-white/20 font-semibold text-sm hover:bg-[#224B23] transition-colors"
+                    >
+                      <MessageCircle className="w-4 h-4" />
+                      <span>{xmasPromo.cta_secondary_label || 'Order on WhatsApp'}</span>
+                    </a>
+                  </div>
+                </div>
+
+                <div className="lg:col-span-5">
+                  <div className="relative rounded-xl overflow-hidden border border-[#DFC48C]/35 bg-black/25 aspect-[16/10] lg:aspect-[4/3] shadow-lg">
+                    <ImageWithFallback
+                      src={xmasPromo.image_url || '/assets/botanical/about-infusion.jpg'}
+                      alt="Merry Christmas Hibiscus Botanical Infusion"
+                      className="w-full h-full object-cover"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent" />
+                    <div className="absolute bottom-3.5 left-3.5 right-3.5 flex items-end justify-between gap-3">
+                      <div>
+                        <p className="text-[11px] font-semibold uppercase tracking-wider text-[#DFC48C]">
+                          {xmasExtra.badge || 'Season’s Greetings'}
+                        </p>
+                        <p className="font-display text-base sm:text-lg font-bold text-white">
+                          Warm Crimson Joy in Every Cup
+                        </p>
+                      </div>
+                      <span className="shrink-0 w-9 h-9 rounded-full bg-[#640B1A]/90 border border-[#DFC48C]/50 flex items-center justify-center text-[#DFC48C]">
+                        <Gift className="w-4 h-4" />
+                      </span>
+                    </div>
                   </div>
                 </div>
               </div>
